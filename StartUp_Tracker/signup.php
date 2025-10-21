@@ -38,10 +38,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // combining error messages
     if (!empty($errors)) {
-        $error = implode("\n", $errors);
+        $error = " •" . implode("\n •", $errors);
     } else {
         $result = registerUser($username, $email, $password, $country, $city, $pdo);
         if ($result['success']) {
+            // PREVENT BACK BUTTON ISSUES: Use POST-REDIRECT-GET pattern
+            // This prevents form resubmission when using browser back button
             header('Location: login.php?signup=success');
             exit();
         } else {
@@ -202,7 +204,7 @@ header("Expires: 0");
         </div>
 
         <?php if ($error): ?>
-            <div class="error"><?php echo htmlspecialchars($error); ?></div>
+            <div class="error"><?php echo nl2br(htmlspecialchars($error)); ?></div>
         <?php endif; ?>
 
         <?php if ($success): ?>
@@ -242,7 +244,6 @@ header("Expires: 0");
                 <option value="Malaysia">Malaysia</option>
                 <option value="Mexico">Mexico</option>
                 <option value="Philippines">Philippines</option>
-                <option value="Singapore">Singapore</option>
                 <option value="United Kingdom">United Kingdom</option>
                 <option value="United States">United States</option>
                 </select>
@@ -328,7 +329,7 @@ header("Expires: 0");
         // REMOVED: JavaScript redirect logic since we now use server-side redirect
 
         <?php if ($error): ?>
-            showToast('<?php echo addslashes($error); ?>', 'error');
+            showToast('Please adhere to the fillup requirements', 'error');
         <?php endif; ?>
 
         // PREVENT FORM RESUBMISSION: Clear form data after error display
