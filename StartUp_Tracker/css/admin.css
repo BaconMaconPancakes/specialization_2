@@ -1,0 +1,51 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        padding: 0 2rem;
+        padding-top: 6rem;
+    }
+
+    .admin-container{
+        background: white;
+        padding: 3rem;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        width: 100%;
+    }
+
+   .admin-header {
+    position: fixed;       /* Stays at the top always */
+    top: 0;                /* 0px from the top */
+    left: 0;               /* start from the left edge */
+    width: 100%;           /* span full width */
+    text-align: center;    /* keep text centered horizontally */
+    padding: 1rem 0;       /* optional padding */
+    margin-bottom: 0;      /* remove bottom margin since fixed */
+    background-color: #fff; /* optional: add background so it doesn’t overlap content */
+    z-index: 1000;         /* ensure it sits above other elements */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* optional shadow for separation */
+    background-color: #38048E;
+    color: white;
+    }
+
+    .admin-content {
+        margin-top: 80px; /* add top margin to avoid content being hidden behind the fixed header */
+    }
+
+    .title {
+        margin: 2rem 0 1rem 0;
+    }
+
+    .feedback-list table {
+        width: 100%;
+        max-width: 1500px;
+        border-collapse: collapse;
+    }

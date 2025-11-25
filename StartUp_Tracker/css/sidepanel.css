@@ -1,0 +1,106 @@
+/* Toggle Button */
+.toggle-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1100;
+}
+
+
+.hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background: #231e48;
+    opacity: 0.4;
+    margin: 5px 0;
+    transition: 0.3s;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn img {
+    display: block;
+}
+
+
+/* Side panel base */
+.side-panel {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 300px;
+    height: 100vh;
+    /* Side panel background image can be changed here - uncomment and modify the line below */
+    /* background-image: url('your-sidepanel-background.jpg'); */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-size: cover;
+    background-position: center;
+    z-index: 1200;
+    transition: left 0.3s ease;
+    box-shadow: 2px 0 15px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+.side-panel.active {
+    left: 0;
+}
+
+/* Side panel header with close button */
+.side-panel-header {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.side-panel-title {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    display: block;
+}
+
+/* Side panel navigation */
+.side-nav {
+    flex: 1;
+    padding: 20px 0;
+}
+
+.side-nav-item {
+    display: block;
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+/* Hover effect for navigation items */
+.side-nav-item:hover {
+    background: rgba(0, 0, 0, 0.3);
+    border-left-color: white;
+    padding-left: 30px;
+}
+
+/* Special styling for logout button */
+.side-nav-item.logout:hover {
+    background: rgba(220, 53, 69, 0.3);
+    border-left-color: #dc3545;
+}
